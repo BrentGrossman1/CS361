@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elevator Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="elevator-app.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <h1>Elevator Simulator</h1>
+    <p>Elevator UI running against fake lift-motor and door controllers that match the real APIs.</p>
+  </header>
+
+  <div id="alert-banner" class="alert-banner" role="alert" hidden></div>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Building</h2>
+      <p class="hint">Hall call buttons on each floor.</p>
+      <div id="building" class="building">
+        <div id="shaft" class="shaft">
+          <div id="shaft-car" class="shaft-car">
+            <div id="shaft-door-left" class="mini-door left"></div>
+            <div id="shaft-door-right" class="mini-door right"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel door-panel">
+      <h2>Car doors</h2>
+      <div class="indicator" aria-live="polite">
+        <span id="indicator-arrow" class="arrow"></span>
+        <span id="indicator-floor">1</span>
+      </div>
+      <div class="door-frame">
+        <div id="landing" class="landing">
+          <div id="landing-sign" class="landing-sign">Floor 1</div>
+          <div id="obstruction" class="obstruction" title="Something is in the doorway" hidden>🧳</div>
+        </div>
+        <div id="door-left" class="door-leaf left"></div>
+        <div id="door-right" class="door-leaf right"></div>
+      </div>
+      <p id="door-caption" class="door-caption"></p>
+    </section>
+
+    <section class="panel car-panel">
+      <h2>Car buttons</h2>
+      <div class="cop">
+        <div class="cop-display"><span id="cop-arrow" class="arrow"></span><span id="cop-floor">1</span></div>
+        <div id="car-buttons" class="car-buttons"></div>
+        <div class="door-buttons">
+          <button id="btn-door-open" class="car-button door-button" aria-label="Open doors" title="Open doors">◀|▶</button>
+          <button id="btn-door-close" class="car-button door-button" aria-label="Close doors" title="Close doors">▶|◀</button>
+        </div>
+        <button id="btn-estop" class="estop">STOP</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="lower">
+    <div class="panel">
+      <h2>Status</h2>
+      <dl id="status" class="status"></dl>
+    </div>
+
+    <div class="panel">
+      <h2>Technician</h2>
+      <p class="hint">Real controller commands.</p>
+      <div class="controls">
+        <button id="btn-reset">Reset emergency stop</button>
+        <button id="btn-clear-fault">Clear fault</button>
+        <label><input type="checkbox" id="toggle-maintenance"> Maintenance mode (slow)</label>
+      </div>
+
+      <h2 class="sub-heading">Simulation controls</h2>
+      <p class="hint">Fake hardware only: these make things go wrong on purpose.</p>
+      <div class="controls">
+        <label><input type="checkbox" id="toggle-obstruction"> Block the doorway</label>
+        <label><input type="checkbox" id="toggle-door-fault"> Door motor fault</label>
+        <div class="inline">
+          <select id="fault-code" aria-label="Motor fault type">
+            <option value="overspeed">overspeed</option>
+            <option value="overcurrent">overcurrent</option>
+            <option value="overtemperature">overtemperature</option>
+            <option value="encoder_lost">encoder_lost</option>
+            <option value="brake_failure">brake_failure</option>
+            <option value="position_drift">position_drift</option>
+          </select>
+          <button id="btn-inject-fault">Raise motor fault</button>
+        </div>
+        <button id="btn-fix-cause">Repair fault cause</button>
+        <button id="btn-safety-chain">Trip safety chain</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Event log</h2>
+      <ol id="log" class="log"></ol>
+    </div>
+  </section>
+</body>
+</html>
